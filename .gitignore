@@ -1,0 +1,11 @@
+bin/
+obj/
+publish/
+publish_standalone/
+*.user
+*.suo
+.vs/
+*.pdb
+*.log
+.DS_Store
+Thumbs.db
