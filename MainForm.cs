@@ -569,13 +569,13 @@ namespace DuoAudio
 
             if ((prim != null && prim.IsHandsFree) || (sec != null && sec.IsHandsFree))
             {
-                _lblQualityWarning.Text = "⚠️ WARNING: \"Hands-Free\" device selected! Restricted to telephone quality. Switch to \"[HD Stereo]\"!";
+                _lblQualityWarning.Text = "WARNING: \"Hands-Free\" device selected; restricted to telephone quality. Switch to \"[HD Stereo]\".";
                 _lblQualityWarning.ForeColor = _accentAmber;
                 _lblQualityWarning.BackColor = Color.FromArgb(45, 30, 15);
             }
             else
             {
-                _lblQualityWarning.Text = "✨ HD Stereo Mode Active: Streaming high-bandwidth 32-bit audio with anti-clipping protection.";
+                _lblQualityWarning.Text = "HD Stereo Mode Active: Streaming 32-bit audio with soft-clipping protection.";
                 _lblQualityWarning.ForeColor = Color.FromArgb(52, 211, 153);
                 _lblQualityWarning.BackColor = Color.FromArgb(20, 35, 25);
             }
@@ -696,30 +696,30 @@ namespace DuoAudio
             switch (state)
             {
                 case AudioEngineState.Streaming:
-                    _lblStatusBadge.Text = "● HD STREAMING ACTIVE";
+                    _lblStatusBadge.Text = "HD STREAMING ACTIVE";
                     _lblStatusBadge.ForeColor = _accentGreen;
                     _lblStatusBadge.BackColor = Color.FromArgb(20, 50, 35);
-                    _btnToggleStream.Text = "⏹  Stop Dual Audio";
+                    _btnToggleStream.Text = "Stop Dual Audio";
                     _btnToggleStream.BackColor = _accentRed;
-                    _lblStatusDetails.Text = $"🟢 {_engine.StreamDetails}";
+                    _lblStatusDetails.Text = _engine.StreamDetails;
                     break;
 
                 case AudioEngineState.Stopped:
-                    _lblStatusBadge.Text = "● READY";
+                    _lblStatusBadge.Text = "READY";
                     _lblStatusBadge.ForeColor = _textGray;
                     _lblStatusBadge.BackColor = Color.FromArgb(45, 45, 50);
-                    _btnToggleStream.Text = "▶  Start Dual Audio";
+                    _btnToggleStream.Text = "Start Dual Audio";
                     _btnToggleStream.BackColor = _accentIndigo;
-                    _lblStatusDetails.Text = "💡 Ready. Click 'Start Dual Audio' whenever you are ready to begin.";
+                    _lblStatusDetails.Text = "Ready. Click 'Start Dual Audio' to begin.";
                     break;
 
                 case AudioEngineState.Error:
-                    _lblStatusBadge.Text = "● ERROR";
+                    _lblStatusBadge.Text = "ERROR";
                     _lblStatusBadge.ForeColor = _accentRed;
                     _lblStatusBadge.BackColor = Color.FromArgb(55, 25, 25);
-                    _btnToggleStream.Text = "▶  Retry Dual Audio";
+                    _btnToggleStream.Text = "Retry Dual Audio";
                     _btnToggleStream.BackColor = _accentIndigo;
-                    _lblStatusDetails.Text = $"⚠️ Error: {_engine.LastErrorMessage}";
+                    _lblStatusDetails.Text = $"Error: {_engine.LastErrorMessage}";
                     break;
             }
         }

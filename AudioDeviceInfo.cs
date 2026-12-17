@@ -39,11 +39,11 @@ namespace DuoAudio
             
             if (IsHandsFree)
             {
-                return $"⚠️ [Low Quality Telephony] {Name}{defTag}";
+                return $"[Low Quality Telephony] {Name}{defTag}";
             }
             if (IsStereo || IsBluetooth)
             {
-                return $"🎧 [HD Stereo] {Name}{defTag}";
+                return $"[HD Stereo] {Name}{defTag}";
             }
             return $"{Name}{defTag}";
         }
